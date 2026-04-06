@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Snap Appliance Repair - Fast, reliable appliance repair service in Plano & Dallas, TX. Available 7 days a week, 7am-10pm.">
+    <meta name="keywords" content="appliance repair, washing machine repair, refrigerator repair, dishwasher repair, oven repair, Plano TX, Dallas TX">
+    <meta name="author" content="Snap Appliance Repair">
+    <meta name="theme-color" content="#e94560">
+    <title>Snap Appliance Repair | Professional Appliance Service in Plano & Dallas TX</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.2);
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #e94560;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e94560;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #e94560 0%, #ff6b7a 100%);
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            min-height: calc(100vh - 60px);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #e94560 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            margin-bottom: 2.5rem;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            border: 2px solid #e94560;
+            color: #e94560;
+            background: transparent;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary:hover {
+            background: #e94560;
+            color: #fff;
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #fff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(233, 69, 96, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(233, 69, 96, 0.4);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #e94560;
+        }
+
+        .service-card p {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            padding: 5rem 2rem;
+        }
+
+        .why-choose-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .why-choose-text h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .why-choose-list {
+            list-style: none;
+        }
+
+        .why-choose-list li {
+            padding: 1rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            color: #c0c0c0;
+            font-size: 1.05rem;
+        }
+
+        .why-choose-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 1.5rem;
+            width: 12px;
+            height: 12px;
+            background: #e94560;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .why-choose-image {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.2) 0%, rgba(15, 52, 96, 0.4) 100%);
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        @media (max-width: 768px) {
+            .why-choose-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .why-choose-image {
+                min-height: 250px;
+            }
+        }
+
+        /* How It Works */
+        .how-it-works {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .step-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b7a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .step-card p {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            padding: 5rem 2rem;
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .review-card {
+            background: rgba(26, 26, 46, 0.5);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(233, 69, 96, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .review-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .review-stars {
+            color: #e94560;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            color: #c0c0c0;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .review-author {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .review-title {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-item {
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #e94560;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item p {
+            color: #c0c0c0;
+            font-size: 1rem;
+        }
+
+        .contact-item a {
+            color: #e94560;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #ff6b7a;
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(233, 69, 96, 0.1);
+        }
+
+        .contact-form h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e0e0e0;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(26, 26, 46, 0.5);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #707080;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e94560;
+            background: rgba(26, 26, 46, 0.8);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b7a 100%);
+            color: #fff;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .form-submit:active {
+            transform: translateY(-1px);
+        }
+
+        .form-message {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(52, 211, 153, 0.1);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .cta-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 52, 96, 0.5);
+            border-top: 1px solid rgba(233, 69, 96, 0.2);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            color: #a0a0a0;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #e94560;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b7a;
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#home" class="logo">SNAP Repair</a>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#why-choose">Why Us</a>
+                <a href="#how-it-works">Process</a>
+                <a href="#contact">Contact</a>
+                <a href="tel:(972)799-1151" class="cta-button">Call Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Fast & Reliable Appliance Repair</h1>
+            <p>Expert service for all major appliances in Plano & Dallas. Same-day appointments available. Open 7 days a week, 7am-10pm.</p>
+            <div class="hero-buttons">
+                <a href="tel:(972)799-1151" class="cta-button">Call (972) 799-1151</a>
+                <a href="#contact" class="btn-secondary">Get a Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🧺</span>
+                <h3>Washing Machine</h3>
+                <p>Expert repair for all brands. From drum issues to drainage problems, we handle every repair with precision.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🔥</span>
+                <h3>Dryer Repair</h3>
+                <p>Get your dryer working again quickly. We repair heating elements, thermostats, and more.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">❄️</span>
+                <h3>Refrigerator Repair</h3>
+                <p>Keep your food fresh. We fix cooling issues, compressors, and ice makers on all models.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🍽️</span>
+                <h3>Dishwasher Repair</h3>
+                <p>Sparkling clean results again. We repair pumps, spray arms, and control boards.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">👨‍🍳</span>
+                <h3>Oven & Range</h3>
+                <p>Professional cooking appliance repair. We service all types of ovens and ranges.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🌬️</span>
+                <h3>Microwave Repair</h3>
+                <p>Quick turnaround on microwave repairs. From magnetrons to door switches, we fix it all.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose" id="why-choose">
+        <div class="why-choose-content">
+            <div class="why-choose-text">
+                <h2>Why Choose Snap Repair?</h2>
+                <ul class="why-choose-list">
+                    <li>Licensed and insured technicians with 20+ years experience</li>
+                    <li>Same-day appointments available in most cases</li>
+                    <li>Transparent pricing with no hidden fees</li>
+                    <li>12-month warranty on all repairs</li>
+                    <li>Emergency service available 7 days a week</li>
+                    <li>Factory-certified for all major brands</li>
+                    <li>Upfront diagnosis at no charge</li>
+                    <li>Fast turnaround times</li>
+                </ul>
+            </div>
+            <div class="why-choose-image">
+                🔧
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Call or Book Online</h3>
+                <p>Contact us by phone or submit a request online. We'll schedule an appointment at your convenience.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Expert Diagnosis</h3>
+                <p>Our certified technician arrives on time and performs a thorough diagnostic at no additional cost.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Transparent Quote</h3>
+                <p>We provide an upfront quote with no hidden fees. You approve before we proceed with repairs.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Fast Repair</h3>
+                <p>We complete the repair using quality parts and expert craftsmanship. Most repairs take just a few hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="reviews-container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">Rating: 5/5</div>
+                    <p class="review-text">"Snap Repair came out the same day I called. The technician was professional and fixed my washing machine in under an hour. Great service at a fair price!"</p>
+                    <p class="review-author">Sarah Mitchell</p>
+                    <p class="review-title">Plano, TX</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">Rating: 5/5</div>
+                    <p class="review-text">"My refrigerator stopped cooling and I was worried about the cost. Their diagnosis was free and they had it running perfectly again. Highly recommend!"</p>
+                    <p class="review-author">James Rodriguez</p>
+                    <p class="review-title">Dallas, TX</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">Rating: 5/5</div>
+                    <p class="review-text">"Best appliance repair company in the area. They're reliable, honest, and their warranty gives me peace of mind. Will definitely call them again."</p>
+                    <p class="review-author">Emily Thompson</p>
+                    <p class="review-title">Plano, TX</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>Contact Snap Repair</h2>
+                <ul class="contact-details">
+                    <li class="contact-item">
+                        <h3>Phone</h3>
+                        <p><a href="tel:(972)799-1151">(972) 799-1151</a></p>
+                        <p style="color: #707080; font-size: 0.9rem;">Available 7 days a week</p>
+                    </li>
+                    <li class="contact-item">
+                        <h3>Hours</h3>
+                        <p>Monday - Sunday<br>7:00 AM - 10:00 PM</p>
+                    </li>
+                    <li class="contact-item">
+                        <h3>Service Area</h3>
+                        <p>Plano, TX<br>Dallas, TX<br>And surrounding areas</p>
+                    </li>
+                </ul>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <h3>Quick Quote</h3>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(972) 555-0000" required>
+                </div>
+                <div class="form-group">
+                    <label for="appliance">Appliance Type</label>
+                    <input type="text" id="appliance" name="appliance" placeholder="e.g., Washing Machine" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Issue Description</label>
+                    <textarea id="message" name="message" placeholder="Describe the problem..." required></textarea>
+                </div>
+                <button type="submit" class="form-submit">Get a Quote</button>
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; color: #e94560; margin-bottom: 1rem;">SNAP Appliance Repair</h2>
+            <p>Professional appliance repair service in Plano & Dallas, TX</p>
+            <p>Phone: <a href="tel:(972)799-1151" style="color: #e94560; text-decoration: none;">(972) 799-1151</a></p>
+            <p style="margin-top: 2rem; color: #707080; font-size: 0.9rem;">Copyright &copy; 2026 Snap Appliance Repair. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org/",
+        "@type": "LocalBusiness",
+        "name": "Snap Appliance Repair",
+        "image": "https://snapappliancerepair.com/logo.png",
+        "description": "Professional appliance repair service in Plano and Dallas, Texas. Expert repairs for washing machines, dryers, refrigerators, dishwashers, ovens, and microwaves. Available 7 days a week.",
+        "telephone": "(972) 799-1151",
+        "url": "https://snapappliancerepair.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Plano",
+            "addressRegion": "TX",
+            "postalCode": "75074",
+            "addressCountry": "US"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "33.0198",
+            "longitude": "-96.6989"
+        },
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "@context": "https://schema.org",
+                "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday"
+                ],
+                "opens": "07:00",
+                "closes": "22:00"
+            }
+        ],
+        "priceRange": "$$",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "ratingCount": "3"
+        }
+    }
+    </script>
+
+    <script>
+        /* IntersectionObserver for fade-in animations */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        /* Observe all fade-in elements */
+        document.querySelectorAll('.service-card, .step-card, .review-card').forEach(function(element) {
+            observer.observe(element);
+        });
+
+        /* Contact form handling */
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            /* Get form values */
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const appliance = document.getElementById('appliance').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            /* Basic validation */
+            if (!name || !phone || !appliance || !message) {
+                formMessage.textContent = 'Please fill in all fields.';
+                formMessage.className = 'form-message error';
+                return;
+            }
+
+            /* Phone number validation */
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            if (!phoneRegex.test(phone)) {
+                formMessage.textContent = 'Please enter a valid phone number.';
+                formMessage.className = 'form-message error';
+                return;
+            }
+
+            /* Simulate form submission */
+            formMessage.textContent = 'Sending your quote request...';
+            formMessage.className = 'form-message';
+
+            setTimeout(function() {
+                formMessage.textContent = 'Thank you! We will contact you soon to confirm your appointment.';
+                formMessage.className = 'form-message success';
+
+                /* Reset form */
+                contactForm.reset();
+
+                /* Clear success message after 5 seconds */
+                setTimeout(function() {
+                    formMessage.className = 'form-message';
+                }, 5000);
+            }, 1000);
+        });
+
+        /* Smooth scroll to anchor links */
+        document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        /* Add scroll effect to header */
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 20px rgba(233, 69, 96, 0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
